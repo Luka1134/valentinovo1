@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentinovo 💖</title>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        button {
+            font-size: 1.2rem;
+            padding: 15px 30px;
+            margin: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #yes:hover {
+            transform: scale(1.25);
+        }
+
+        #no {
+            background-color: #ccc;
+            position: absolute;
+        }
+
+        .heart {
+            position: absolute;
+            top: -10px;
+            font-size: 24px;
+            animation: fall linear forwards;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="container">
+    <h1>Želiš li biti moja za Valentinovo? 💘</h1>
+    <button id="yes" onclick="yesClick()">Da ❤️</button>
+    <button id="no">Ne 💔</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    let heartsInterval = null;
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    function yesClick() {
+        // promjena poruke
+        document.getElementById("container").innerHTML = `
+            <h1 style="font-size:3rem;">Jeeee! 💖🥰</h1>
+            <p style="font-size:1.5rem;">Sretno Valentinovo ❤️</p>
+        `;
+
+        document.body.style.background = "#ff4d6d";
+
+        // pokreni srca
+        heartsInterval = setInterval(createHeart, 200);
+
+        // zaustavi srca nakon 6 sekundi (da ne ode u beskonačnost)
+        setTimeout(() => {
+            clearInterval(heartsInterval);
+        }, 6000);
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        heart.style.fontSize = (18 + Math.random() * 25) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+    }
+</script>
+
+</body>
+</html>
